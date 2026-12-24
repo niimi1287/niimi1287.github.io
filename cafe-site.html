@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カフェサイト | Gift</title>
+<meta name="description" content="架空カフェのWEBサイトデザイン">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/detail.css">
+<link rel="stylesheet" href="css/update.css">
+</head>
+<body>
+
+<div class="frame">
+
+<!-- パンくずリスト：日本語は、マウスを乗せると出る（トップのナビと同じ） -->
+<header class="crumb-bar">
+  <nav class="crumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="index.html"><span class="en">TOP</span><span class="ja">トップに戻る</span></a></li>
+      <li class="crumb__current" aria-current="page"><span class="sep" aria-hidden="true">-</span>Cafe site</li>
+    </ol>
+  </nav>
+</header>
+
+<main class="work">
+
+  <div class="work__head">
+    <p class="tag">訓練校課題 / Design</p>
+    <h1>カフェサイト</h1>
+  </div>
+
+  <div class="work__visual"><img src="images/cafesite.jpg" alt="カフェサイトのデザインを、複数のページで並べて見せたイメージ"></div>
+
+  <dl class="spec">
+    <div class="spec__row">
+      <dt>概要</dt>
+      <dd>架空カフェのWEBサイトデザイン</dd>
+    </div>
+    <div class="spec__row">
+      <dt>制作意図</dt>
+      <dd>
+        <p>カフェの雰囲気を伝える手段として、写真の選定を重視。特に、コーヒーへのこだわりをお店の大きな魅力として打ち出し、訪れてみたいと思えるサイトを目指しました。</p>
+        <p>写真の配置には変化をつけ、単調にならない画面構成を意識しました。</p>
+      </dd>
+    </div>
+    <div class="spec__row">
+      <dt>使用ツール</dt>
+      <dd>Figma</dd>
+    </div>
+  </dl>
+
+ <div class="work__scroll" tabindex="0" role="group" aria-label="プレゼン資料（スクロールできます）">
+  <img src="images/cafe01.jpg" alt="プレゼン資料 1枚目：表紙" width="1600" height="900" loading="lazy">
+  <img src="images/cafe02.jpg" alt="プレゼン資料 2枚目" width="1600" height="900" loading="lazy">
+  <img src="images/cafe03.jpg" alt="プレゼン資料 3枚目" width="1600" height="900" loading="lazy">
+  <img src="images/cafe04.jpg" alt="プレゼン資料 3枚目" width="1600" height="900" loading="lazy">
+  <img src="images/cafe05.jpg" alt="プレゼン資料 3枚目" width="1600" height="900" loading="lazy">
+</div>
+
+
+</main>
+
+<!-- 他の作品：3秒止まる→1枚ぶん動く、を繰り返す。矢印で1つずつ送れる。マウスを乗せると止まる -->
+<section class="others" aria-labelledby="others-title">
+  <div class="others__head">
+    <button class="others__btn" type="button" data-dir="-1" aria-label="前の作品へ"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 2 8l6 6.5"/></svg></button>
+    <h2 id="others-title">Other Projects</h2>
+    <button class="others__btn" type="button" data-dir="1" aria-label="次の作品へ"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 1.5 8 8l-6 6.5"/></svg></button>
+  </div>
+  <div class="others__viewport" role="group" aria-roledescription="carousel" aria-label="他の作品">
+    <ul class="others__track">
+      <li><a class="card" href="portfolio-site.html"><div class="thumb"><img src="images/portfolio.jpg" alt="" loading="lazy"></div><span class="tag">自主制作</span><span class="title">ポートフォリオサイト</span></a></li>
+      <li><a class="card" href="online-school.html"><div class="thumb"><img src="images/onlinesite.png" alt="" loading="lazy"></div><span class="tag">訓練校課題</span><span class="title">オンラインスクールサイト</span></a></li>
+      <li><a class="card" href="freepaper.html"><div class="thumb"><img src="images/freepaper.jpg" alt=""loading="lazy"></div><span class="tag">実習先制作</span><span class="title">フリーマガジン「ばらばら。」</span></a></li>
+      <li><a class="card" href="postcards.html"><div class="thumb"><img src="images/postcards.jpg" alt="" loading="lazy"></div><span class="tag">自主制作</span><span class="title">ポストカード</span></a></li>
+ <li><a class="card" href="leaflet.html"><div class="thumb"><img src="images/leafret.jpg" alt="" loading="lazy"></div><span class="tag">デザインコンペ/訓練校課題</span><span class="title">クライアント案件</span></a></li>
+      <li><a class="card" href="promotion-site.html"><div class="thumb"><img src="images/marketing.jpg" alt="" loading="lazy"></div><span class="tag">訓練校課題</span><span class="title">プロモーションサイト企画</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>© 2026 Webマーケティングデザイナー養成科 第53期生 生徒作品</footer>
+
+<script src="js/others-pause.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クライアント案件 | Gift</title>
+<meta name="description" content="株式会社チューキョー様の新商品「ガレージチェア」の販促ツール：リーフレット制作">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/detail.css">
+<link rel="stylesheet" href="css/update.css">
+</head>
+<body>
+
+<div class="frame">
+
+<!-- パンくずリスト：日本語は、マウスを乗せると出る（トップのナビと同じ） -->
+<header class="crumb-bar">
+  <nav class="crumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="index.html"><span class="en">TOP</span><span class="ja">トップに戻る</span></a></li>
+      <li class="crumb__current" aria-current="page"><span class="sep" aria-hidden="true">-</span>Magazine style leaflet</li>
+    </ol>
+  </nav>
+</header>
+
+<main class="work">
+
+  <div class="work__head">
+    <p class="tag">デザインコンペ / 訓練校課題 / Design</p>
+    <h1>クライアント案件</h1>
+  </div>
+
+  <div class="work__visual"><img src="images/leafret.jpg" alt="雑誌風リーフレットの表紙と中面を並べたイメージ"><svg class="badge" viewBox="0 0 100 116" role="img" aria-label="採用" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- リボンのうち、円の外側だけを残すマスク（白=表示、黒=非表示） -->
+    <mask id="badge-ribbon-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="116">
+      <rect x="0" y="0" width="100" height="116" fill="#fff"/>
+      <circle cx="56" cy="50" r="40" fill="#000"/>
+    </mask>
+  </defs>
+
+  <!-- リボン（円の内側はマスクで消す） -->
+  <path class="badge__ribbon" d="M36 80 L36 108 L56 100 L76 108 L76 80 Z" mask="url(#badge-ribbon-mask)"/>
+  <!-- 円 -->
+  <circle class="badge__circle" cx="56" cy="50" r="40"/>
+  <circle class="badge__ring" cx="56" cy="50" r="34"/>
+  <text class="badge__text" x="56" y="56" text-anchor="middle">採用</text>
+</svg></div>
+
+  <dl class="spec">
+    <div class="spec__row">
+      <dt>概要</dt>
+      <dd>株式会社チューキョー様の新商品「ガレージチェア Gravion」の販促ツール：リーフレット制作</dd>
+    </div>
+    <div class="spec__row">
+      <dt>制作意図</dt>
+      <dd>
+        <p>ガレージを所有する層をターゲットに、アメカジ風とクラシック風の2案を制作しプレゼン（アメカジ風が採用）。展示会など多くの配布物が並ぶ場面でも目に留まるよう、雑誌をイメージしたデザインで差別化を図りました。</p>
+        <p>商品の魅力である素材の質感を伝えるため、大きな写真を効果的に配置。また、椅子に関するインパクトのある数字に着目し、「数字で見る」コーナーを設けるなど、情報の見せ方も工夫しました。</p>
+      </dd>
+    </div>
+    <div class="spec__row">
+      <dt>使用ツール</dt>
+      <dd>Photoshop / Illustrator</dd>
+    </div>
+  </dl>
+
+  <div class="work__cta">
+    <!-- リンク先のURLができたら、href="#" をそのURLに変えてください -->
+      <a class="btn-site" href="images/date/leafret.pdf" target="_blank" rel="noopener noreferrer">
+        <span>プレゼン資料を見る</span>
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg>
+        <span class="visually-hidden">（新しいタブで開きます）</span>
+      </a>
+  </div>
+    <div class="pages pages--spreads">
+    <figure class="pages__item pages__item--spread"><img src="images/leafret2.jpg" alt="アメカジ風案：見開き1" loading="lazy"></figure>
+    <figure class="pages__item pages__item--spread"><img src="images/leafret1.jpg" alt="アメカジ風案：見開き2" loading="lazy"></figure>
+  </div>
+</main>
+
+<!-- 他の作品：3秒止まる→1枚ぶん動く、を繰り返す。矢印で1つずつ送れる。マウスを乗せると止まる -->
+<section class="others" aria-labelledby="others-title">
+  <div class="others__head">
+    <button class="others__btn" type="button" data-dir="-1" aria-label="前の作品へ"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 2 8l6 6.5"/></svg></button>
+    <h2 id="others-title">Other Projects</h2>
+    <button class="others__btn" type="button" data-dir="1" aria-label="次の作品へ"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 1.5 8 8l-6 6.5"/></svg></button>
+  </div>
+  <div class="others__viewport" role="group" aria-roledescription="carousel" aria-label="他の作品">
+    <ul class="others__track">
+      <li><a class="card" href="portfolio-site.html"><div class="thumb"><img src="images/portfolio.jpg" alt="" loading="lazy"></div><span class="tag">自主制作</span><span class="title">ポートフォリオサイト</span></a></li>
+      <li><a class="card" href="online-school.html"><div class="thumb"><img src="images/onlinesite.png" alt="" loading="lazy"></div><span class="tag">訓練校課題</span><span class="title">オンラインスクールサイト</span></a></li>
+      <li><a class="card" href="cafe-site.html"><div class="thumb"><img src="images/cafesite.jpg" alt="" loading="lazy"></div><span class="tag">訓練校課題</span><span class="title">カフェサイト</span></a></li>
+          <li><a class="card" href="freepaper.html"><div class="thumb"><img src="images/freepaper.jpg" alt=""loading="lazy"></div><span class="tag">実習先制作</span><span class="title">フリーマガジン「ばらばら。」</span></a></li>
+      <li><a class="card" href="postcards.html"><div class="thumb"><img src="images/postcards.jpg" alt="" loading="lazy"></div><span class="tag">自主制作</span><span class="title">ポストカード</span></a></li>
+      <li><a class="card" href="promotion-site.html"><div class="thumb"><img src="images/marketing.jpg" alt="" loading="lazy"></div><span class="tag">訓練校課題</span><span class="title">プロモーションサイト企画</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>© 2026 Webマーケティングデザイナー養成科 第53期生 生徒作品</footer>
+
+<script src="js/others-pause.js"></script>
+</body>
+</html>
