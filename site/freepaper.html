@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フリーマガジン | Gift</title>
+<meta name="description" content="フリーマガジン「ばらばら。」">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/detail.css">
+<link rel="stylesheet" href="css/update.css">
+</head>
+<body>
+
+<div class="frame">
+
+<!-- パンくずリスト：日本語は、マウスを乗せると出る（トップのナビと同じ） -->
+<header class="crumb-bar">
+  <nav class="crumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="index.html"><span class="en">TOP</span><span class="ja">トップに戻る</span></a></li>
+      <li class="crumb__current" aria-current="page"><span class="sep" aria-hidden="true">-</span>Free Magazine</li>
+    </ol>
+  </nav>
+</header>
+
+<main class="work">
+
+  <div class="work__head">
+    <p class="tag">実習先制作 / Design</p>
+    <h1>フリーマガジン「ばらばら。」</h1>
+  </div>
+
+  <div class="work__visual"><img src="images/freepaper.jpg" alt="フリーペーパーのイメージ"></div>
+
+  <dl class="spec">
+    <div class="spec__row">
+      <dt>概要</dt>
+      <dd>
+  <p>フリーマガジン「ばらばら。」</p>
+  <p class="spec__gap">株式会社ニューキャストでの実習にて、ばらばら。Vol.34を、他3名のメンバーと共同制作。<br>全16ページのうち、表紙・目次・木曜日・金曜日の6ページを担当しました。</p>
+</dd>
+    </div>
+    <div class="spec__row">
+      <dt>制作背景</dt>
+      <dd>
+        <p>DTPにおける基本知識（カラーモードや塗りたし、ノンブルなど）を実践的に学びつつ、読者にしっかり「読んでもらう」ことを意識したデザインを目指しました。</p><br><p>企画から取材、撮影、デザインまで全て経験したことで、期日を見据えて効率的に進行していくことの重要さを学びました。</p>
+      </dd>
+    </div>
+    <div class="spec__row">
+      <dt>使用ツール</dt>
+      <dd>Photoshop / Illustrator</dd>
+    </div>
+  </dl>
+  <div class="pages">
+    <div class="pages__row">
+      <figure class="pages__item"><img src="images/freepaper01.jpg" alt="表紙" loading="lazy"></figure>
+      <figure class="pages__item pages__item--spread"><img src="images/freepaper02.jpg" alt="目次ページ" loading="lazy"></figure>
+    </div>
+    <div class="pages__row pages__row--reverse">
+      <figure class="pages__item pages__item--spread"><img src="images/freepaper03.jpg" alt="金曜日のページ" loading="lazy"></figure>
+      <figure class="pages__item"><img src="images/freepaper04.jpg" alt="木曜日のページ" loading="lazy"></figure>
+    </div>
+  </div>
+  <div class="work__cta">
+    <!-- リンク先のURLができたら、href="#" をそのURLに変えてください -->
+      <a class="btn-site" href="https://www.barabara.nagoya/%E3%83%90%E3%83%83%E3%82%AF%E3%83%8A%E3%83%B3%E3%83%90%E3%83%BC" target="_blank" rel="noopener noreferrer">
+        <span>ばらばら。バックナンバー</span>
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg>
+        <span class="visually-hidden">（新しいタブで開きます）</span>
+      </a>
+</main>
+
+<!-- 他の作品：3秒止まる→1枚ぶん動く、を繰り返す。矢印で1つずつ送れる。マウスを乗せると止まる -->
+<section class="others" aria-labelledby="others-title">
+  <div class="others__head">
+    <button class="others__btn" type="button" data-dir="-1" aria-label="前の作品へ"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 2 8l6 6.5"/></svg></button>
+    <h2 id="others-title">Other Projects</h2>
+    <button class="others__btn" type="button" data-dir="1" aria-label="次の作品へ"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 1.5 8 8l-6 6.5"/></svg></button>
+  </div>
+  <div class="others__viewport" role="group" aria-roledescription="carousel" aria-label="他の作品">
+    <ul class="others__track">
+      <li><a class="card" href="portfolio-site.html"><div class="thumb"><img src="images/portfolio.jpg" alt="" loading="lazy"></div><span class="tag">自主制作</span><span class="title">ポートフォリオサイト</span></a></li>
+      <li><a class="card" href="online-school.html"><div class="thumb"><img src="images/onlinesite.png" alt="" loading="lazy"></div><span class="tag">訓練校課題</span><span class="title">オンラインスクールサイト</span></a></li>
+      <li><a class="card" href="cafe-site.html"><div class="thumb"><img src="images/cafesite.jpg" alt="" loading="lazy"></div><span class="tag">訓練校課題</span><span class="title">カフェサイト</span></a></li>
+      <li><a class="card" href="postcards.html"><div class="thumb"><img src="images/postcards.jpg" alt="" loading="lazy"></div><span class="tag">自主制作</span><span class="title">ポストカード</span></a></li>
+ <li><a class="card" href="leaflet.html"><div class="thumb"><img src="images/leafret.jpg" alt="" loading="lazy"></div><span class="tag">デザインコンペ/訓練校課題</span><span class="title">クライアント案件</span></a></li>
+      <li><a class="card" href="promotion-site.html"><div class="thumb"><img src="images/marketing.jpg" alt="" loading="lazy"></div><span class="tag">訓練校課題</span><span class="title">プロモーションサイト企画</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>© 2026 Webマーケティングデザイナー養成科 第53期生 生徒作品</footer>
+
+<script src="js/others-pause.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+/* ==========================================================
+   update.css  —  style.css / detail.css の「あと」に読み込む上書き用
+   変更点：
+   1) トップにも両端の線（端から20px・太さ4px）＋線との余白
+   2) ファーストビューの縦SCROLL＋ドット
+   3) 一番下（Why gift ?）
+   4) 下層ページ題名の下の手書き風ライン
+   5) Other Projects（動く→止まる）用の最低限のCSS
+   ========================================================== */
+:root{
+  --line-c:#1c3093;      /* 線・見出しの青 */
+  --navy:#03135b;        /* タイトル・フッターの紺 */
+  --edge:20px;           /* 画面端から線までの距離 */
+  --line-w:4px;          /* 線の太さ */
+  --frame-gap:clamp(16px,3vw,40px); /* 線と中身の余白 */
+}
+
+/* ---------- 1) トップの両端の線 ---------- */
+.frame-lines{position:relative}
+.frame-lines::before,
+.frame-lines::after{
+  content:"";position:absolute;top:0;bottom:0;
+  width:var(--line-w);background:var(--line-c);
+  z-index:60;pointer-events:none;
+}
+.frame-lines::before{left:var(--edge)}
+.frame-lines::after{right:var(--edge)}
+
+/* 線を「端」とみなして、右側のコンテンツ（画像・見出しの罫線）を線の内側へ。
+   左は既存のナビ位置（線から約20px）でそのままになる想定 */
+.frame-lines .content{
+  box-sizing:border-box;
+  padding-right:calc(var(--edge) + var(--line-w) + var(--frame-gap));
+}
+/* 右下のTOPボタンも線に重ならない位置へ */
+.to-top{right:calc(var(--edge) + var(--line-w) + 16px)}
+
+/* ---------- 2) 縦SCROLL＋ドット（タイトルと同じ紺） ---------- */
+.scroll{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  width:max-content;margin:clamp(40px,8vh,72px) auto 0;
+  color:var(--navy);
+}
+.scroll__text{
+  writing-mode:vertical-rl;
+  font-family:"Lexend",sans-serif;font-size:12px;font-weight:500;
+  letter-spacing:.32em;line-height:1;
+}
+.scroll__line{
+  position:relative;display:block;width:1px;height:72px;
+  background:color-mix(in srgb,var(--navy) 28%,transparent);
+}
+.scroll__dot{
+  position:absolute;left:50%;top:0;
+  width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+  background:var(--navy);
+  animation:scrollDot 2.2s cubic-bezier(.65,0,.35,1) infinite;
+}
+@keyframes scrollDot{
+  0%{transform:translateY(-3px);opacity:0}
+  15%{opacity:1}
+  80%{opacity:1}
+  100%{transform:translateY(69px);opacity:0}
+}
+
+/* ---------- 3) 一番下（Why gift ?） ----------
+   デザインどおり：全幅のグレー、タイトルは左揃えで「横幅の約42.5%」から、
+   タイトルの下の線は左へ少し飛び出す。
+   プレゼントは左カラムで固定されたまま、この2行目の下まで降りてくる */
+.bottom{
+  background:var(--grey-bg);
+  padding:76px 0 92px;
+}
+.bottom__inner{margin-left:42.5%;padding-right:calc(var(--edge) + var(--line-w) + var(--frame-gap))}
+.bottom__title{
+  --ul-ext:clamp(18px,4.7vw,68px);   /* 線が文字より左へ出る長さ */
+  position:relative;display:inline-block;
+  font-size:clamp(32px,3.75vw,54px);font-weight:550;
+  line-height:1.3;letter-spacing:.04em;
+}
+.bottom__title::after{
+  content:"";position:absolute;
+  left:calc(-1 * var(--ul-ext));right:0;bottom:.27em;
+  height:1px;background:var(--navy);opacity:.85;
+}
+.bottom__text{
+  margin-top:28px;
+  font-size:16px;font-weight:500;line-height:1.75;letter-spacing:.06em;
+}
+
+/* ABOUTの下の余白（デザインに合わせて少しつめる） */
+.about{padding-bottom:90px}
+
+/* 2カラムのとき：左のグレーを下まで伸ばし、プレゼントを2行目まで固定で運ぶ */
+@media (min-width:769px){
+  .layout{background:linear-gradient(90deg,var(--grey-bg) 50%,transparent 50%)}
+  .stage-col{
+    grid-area:1 / 1 / 3 / 2;
+    align-self:start;
+    background:transparent;
+    z-index:2;
+    pointer-events:none;            /* 下の文字を選べるように */
+  }
+  .stage-col .nav{pointer-events:auto}
+  .content{grid-area:1 / 2 / 2 / 3}
+  .bottom{grid-area:2 / 1 / 3 / 3;z-index:1}
+}
+@media (max-width:768px){
+  .bottom{padding:56px calc(var(--edge) + var(--line-w) + 20px) 72px}
+  .bottom__inner{margin-left:0;padding-right:0}
+  .bottom__text{font-size:15px}
+}
+
+/* TOPボタン：一番下ではフッターの上でとまる（js/to-top-lift.js が --lift を入れる） */
+.to-top{bottom:calc(21px + var(--lift,0px))}
+
+/* ---------- 4) 下層ページ：題名の下の手書き風ライン ---------- */
+/* 既存の下線（border / 疑似要素）を消して、手書き風SVGに置き換える */
+.work__head{border-bottom:0!important}
+.work__head h1{
+  border:0!important;background:none!important;
+  box-shadow:none!important;text-decoration:none!important;
+}
+.work__head h1::before,
+.work__head h1::after{content:none!important}
+.work__head::after{
+  all:unset;
+  content:"";display:block;box-sizing:border-box;
+  width:min(586px,100%);aspect-ratio:586/44;margin-top: -10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 586 44' fill='none' stroke='%231c3093' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 29.5C150 28.5 300 30.2 530 29.5C545 29.3 556 30 564 27.5C575 24 581 17 580 11C579 4 571 1 566 1.5C559 3 553 9 555 16C556 22 561 26 568 31C574 35 579 38 583 40'/%3E%3C/svg%3E") no-repeat left center/100% 100%;
+  clip-path:inset(0 100% 0 0);
+  animation:ribbonDraw 1.3s cubic-bezier(.45,.05,.25,1) .2s forwards;
+}
+@keyframes ribbonDraw{to{clip-path:inset(0 0 0 0)}}
+
+/* ---------- 5) Other Projects ---------- */
+.others__viewport{overflow:hidden}
+.others__track{animation:none!important;will-change:transform}
+
+/* 下層ページの両端の線も、トップと同じ（端から20px・4px・同じ青）にそろえる */
+.frame::before,.frame::after{width:var(--line-w);background:var(--line-c)}
+.frame::before{left:var(--edge)}
+.frame::after{right:var(--edge)}
+@media (max-width:768px){
+  :root{--edge:12px}
+}
+
+/* カードの大きさ：画面幅に合わせて大きくなる（1440pxでおよそ286px＝画面の約20%）。
+   広い画面でも、横に並ぶのは4〜5枚くらいに収まる */
+@media (min-width:769px){
+  .others__viewport{margin-left:calc(var(--edge) + var(--line-w));margin-right:calc(var(--edge) + var(--line-w))}
+  .others__track > li{flex-basis:clamp(240px,19.9vw,560px);margin-right:clamp(32px,2.8vw,72px)}
+}
+
+/* Other Projects のカードの雰囲気：角丸の写真 → 小さめの題名 → さらに小さいタグ（上下の順番もCSSだけで入れ替え） */
+.others .card{display:flex;flex-direction:column}
+.others .thumb{
+  border-radius:clamp(14px,1.3vw,24px);
+  box-shadow:none;                      /* ふわっとした影はなし（戻すなら、この1行を消す） */
+}
+.others .card:hover .thumb,
+.others .card:focus-visible .thumb{box-shadow:none}
+.others .card .title{
+  order:1;align-self:flex-start;
+  margin-top:18px;padding-bottom:0;
+  font-size:clamp(14px,1.05vw,19px);
+  font-weight:500;line-height:1.6;letter-spacing:.06em;
+  white-space:normal;                   /* 長い題名は2行に折り返す */
+  border-bottom:0;
+}
+.others .card .tag{
+  order:2;
+  margin:12px 0 0;
+  font-size:clamp(11px,.78vw,14px);
+  font-weight:500;letter-spacing:.1em;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .scroll__dot{animation:none;opacity:1}
+  .work__head::after{animation:none;clip-path:none}
+}

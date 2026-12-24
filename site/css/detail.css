@@ -1,0 +1,296 @@
+/* 下層ページ（作品の詳細）用。共通の色・影・フッターは style.css を使う */
+
+:root { --line-blue: #707eba; }               /* 左右の青い線 */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 左右の青い線（フッターの手前まで） ---------- */
+.frame { position: relative; }
+.frame::before, .frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-blue);
+  z-index: 5;
+  pointer-events: none;
+}
+.frame::before { left: 30px; }
+.frame::after  { right: 30px; }
+
+/* ---------- パンくずリスト ---------- */
+.crumb-bar {
+  height: 64px;
+  display: flex;
+  align-items: flex-start;
+  padding: 20px 84px 0;
+  background: var(--grey-bg);
+}
+.crumb ol {
+  display: flex;
+  align-items: baseline;
+  list-style: none;
+}
+.crumb a {
+  position: relative;
+  display: inline-block;
+}
+.crumb .en,
+.crumb__current {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+.crumb .en {
+  display: inline-block;
+  transition: transform .3s ease;
+}
+/* 日本語は場所をとらず、マウスを乗せたときだけ下に出る */
+.crumb .ja {
+  position: absolute;
+  left: 2px;
+  top: 100%;
+  margin-top: -1px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.crumb a:hover .en, .crumb a:focus-visible .en { transform: translateY(-3px); }
+.crumb a:hover .ja, .crumb a:focus-visible .ja { opacity: 1; transform: translateY(0); }
+.crumb__current { margin-left: 24px; }
+.crumb .sep { margin-right: 10px; }
+
+/* ---------- 作品のタイトル ---------- */
+.work { padding-bottom: 121px; }
+
+.work__head {
+  width: min(100% - 160px, 810px);
+  margin: 45px auto 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--navy);
+}
+.work__head .tag {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--tag);
+}
+.work__head h1 {
+  margin-top: 10px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 作品の画像 ---------- */
+.work__visual {
+  width: min(100% - 160px, 808px);
+  margin: 48px auto 0;
+  aspect-ratio: 808 / 560;
+  overflow: hidden;
+  background: #cccccc;
+  box-shadow: var(--shadow-img);
+}
+.work__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 概要・制作意図・使用ツール ---------- */
+.spec {
+  width: min(100% - 160px, 1148px);
+  margin: 92px auto 0;
+}
+.spec__row {
+  display: grid;
+  grid-template-columns: 229px 1fr;
+  padding: 52px 0;
+  border-bottom: 1px solid var(--navy-faint);
+}
+.spec__row:first-child { padding-top: 0; padding-bottom: 36px; }
+.spec__row:last-child { border-bottom: 0; padding-bottom: 0; }
+.spec dt {
+  padding-left: 106px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--tag);
+}
+.spec dd {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+}
+.spec dd strong { font-weight: 700; }
+.spec dd p + p { margin-top: 1.6em; }          /* 段落のあいだは、1行ぶんあける */
+
+/* ---------- 「サイトを見る」などのボタン ---------- */
+.work__cta {
+  margin-top: 70px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 20px;
+}
+.btn-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 30px 16px 34px;
+  border: 1px solid var(--navy);
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  transition: background-color .3s ease, color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+/* 右の矢印（↗）は「別のページが開く」の合図。マウスを乗せると矢印が右上へすっと動く */
+.btn-site svg {
+  width: 14px;
+  height: 14px;
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+}
+.btn-site:hover, .btn-site:focus-visible {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 10px 20px -8px rgba(10, 16, 40, 0.25);
+  transform: translateY(-2px);
+}
+.btn-site:hover svg, .btn-site:focus-visible svg { transform: translate(3px, -3px); }
+
+/* ---------- Other Projects（他の作品が横に流れ続ける） ---------- */
+.others {
+  padding: 57px 0 84px;
+  background: var(--grey-bg);
+}
+.others__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  margin-bottom: 45px;
+}
+.others__head h2 {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+.others__btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--navy-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.others__btn svg { width: 8px; height: 14px; }
+.others__btn:hover, .others__btn:focus-visible { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+/* 青い線から外にはみ出さない。影が切れないよう、上下に余白をとって打ち消す */
+.others__viewport {
+  margin: -24px 30px -48px;
+  padding: 24px 0 48px;
+  overflow: hidden;
+}
+.others__track {
+  display: flex;
+  list-style: none;
+  will-change: transform;
+}
+.others__track > li { flex: 0 0 286px; margin-right: 40px; }
+.others .thumb { aspect-ratio: 4 / 3; }
+.others .card .tag { margin-top: 20px; }
+.others .card .title { font-size: 20px; }
+
+footer { padding: 18px 16px; }
+
+/* ---------- タブレット・スマホ ---------- */
+@media (max-width: 1100px) {
+  .crumb-bar { padding-left: 64px; }
+  .work__head h1 { font-size: 28px; }
+  .spec dt { padding-left: 0; }
+  .spec__row { grid-template-columns: 160px 1fr; }
+  .others__head h2 { font-size: 28px; }
+}
+@media (max-width: 768px) {
+  .frame::before { left: 12px; }
+  .frame::after  { right: 12px; }
+  .crumb-bar { height: 56px; padding: 16px 28px 0; }
+  .crumb .en, .crumb__current { font-size: 16px; }
+  .crumb__current { margin-left: 14px; }
+  .crumb .sep { margin-right: 8px; }
+  .crumb .ja { display: none; }
+  .work__head { margin-top: 32px; width: calc(100% - 64px); }
+  .work__head h1 { font-size: 24px; }
+  .work__visual { width: calc(100% - 64px); margin-top: 32px; }
+  .spec { width: calc(100% - 64px); margin-top: 56px; }
+  .spec__row { grid-template-columns: 1fr; row-gap: 12px; padding: 36px 0; }
+  .spec__row:first-child { padding-bottom: 28px; }
+  .work__cta { margin-top: 56px; }
+  .work { padding-bottom: 80px; }
+  .others { padding: 44px 0 64px; }
+  .others__head { gap: 24px; margin-bottom: 32px; }
+  .others__head h2 { font-size: 22px; }
+  .others__viewport { margin-left: 12px; margin-right: 12px; }
+  .others__track > li { flex-basis: 220px; margin-right: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crumb .en, .crumb .ja, .btn-site, .btn-site svg, .others__btn { transition: none; }
+}
+/* パンくず：ホバーで出る日本語を、帯の高さを変えずに「TOP」の真下へ */
+.crumb li:first-child a {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+.crumb li:first-child .en {
+  display: inline-block;
+  transform: none;               /* TOPが上にずれないように固定 */
+}
+.crumb li:first-child .ja {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);         /* TOPの真下 */
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+}
+.crumb li:first-child a:hover .ja,
+.crumb li:first-child a:focus-visible .ja {
+  opacity: 1;
+  transform: translateY(0);
+}
